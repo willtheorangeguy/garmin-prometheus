@@ -1,18 +1,90 @@
-# WristLab Prometheus
-![Logo](logo.png)
+<!-- Logo -->
+<h1 align="center">
+  <img src="logo.png" width="96" alt=""><br>
+  WristLab Prometheus
+</h1>
 
-Connect IQ watch app for the Garmin profiles listed in the release notes. Requires WristLab Gateway v2 with a token scoped to `prometheus`.
+<!-- Tagline -->
+<h4 align="center">Investigate Prometheus alerts and failed scrapes from your Garmin watch.</h4>
 
-Run `python scripts/ciq.py sideload --key path/to/key.der` with Connect IQ SDK 9.2 and Java installed. Copy build/WLPrometheus.prg to GARMIN/APPS and disconnect. Copy build/WLPrometheus-settings.json beside the launcher in scripts/sideload-settings. Run Configure WLPrometheus.cmd, then transfer WLPrometheus.SET to GARMIN/APPS/SETTINGS. Delete the local SET after transfer. Store builds use Connect IQ settings with the same gateway URL and token.
+<!-- Badges -->
+<div align="center">
+  <img alt="Issues" src="https://img.shields.io/github/issues/willtheorangeguy/garmin-prometheus">
+  <img alt="Pull requests" src="https://img.shields.io/github/issues-pr/willtheorangeguy/garmin-prometheus">
+  <img alt="License" src="https://img.shields.io/github/license/willtheorangeguy/garmin-prometheus">
+  <img alt="Release" src="https://img.shields.io/github/v/release/willtheorangeguy/garmin-prometheus">
+  <a href="https://github.com/willtheorangeguy/garmin-prometheus/actions/workflows/ci.yml"><img alt="ci" src="https://github.com/willtheorangeguy/garmin-prometheus/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/willtheorangeguy/garmin-prometheus/actions/workflows/docs-lint.yml"><img alt="docs-lint" src="https://github.com/willtheorangeguy/garmin-prometheus/actions/workflows/docs-lint.yml/badge.svg"></a>
+  <a href="https://github.com/willtheorangeguy/garmin-prometheus/actions/workflows/docs.yml"><img alt="docs" src="https://github.com/willtheorangeguy/garmin-prometheus/actions/workflows/docs.yml/badge.svg"></a>
+  <a href="https://github.com/willtheorangeguy/garmin-prometheus/actions/workflows/release.yml"><img alt="release" src="https://github.com/willtheorangeguy/garmin-prometheus/actions/workflows/release.yml/badge.svg"></a>
+  <a href="https://williamvdg.me/garmin-prometheus/"><img alt="Documentation" src="https://img.shields.io/badge/docs-online-c33207"></a>
+</div>
 
-Swipe up or down to scroll, tap a row to open it, swipe right to go back and tap the list footer to refresh. UP/DOWN, START, BACK and hold UP for refresh, favourites, charts and diagnostics. A timestamp indicates cached readings. Background updates are best effort.
+<!-- Nav -->
+<p align="center">
+  <a href="#key-features">Key Features</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#usage">Usage</a> •
+  <a href="#documentation">Documentation</a> •
+  <a href="#support">Support</a> •
+  <a href="#contributing">Contributing</a> •
+  <a href="#license">License</a>
+</p>
 
-![v0.2 simulator preview](preview.png)
+WristLab Prometheus is a Connect IQ app for Garmin watches. It connects to your self-hosted [WristLab Gateway](https://williamvdg.me/wristlab-gateway/) through Garmin Connect.
 
-## Releases
+<p align="center"><img src="preview.png" width="300" alt="WristLab Prometheus simulator preview"></p>
 
-Download the Setup ZIP from [Releases](https://github.com/willtheorangeguy/garmin-prometheus/releases/latest). Use COMPATIBILITY.md to select the folder for your watch. Copy only the PRG from that folder, keeping its short filename. A single shared build is placed at the ZIP root. The sample SET uses dummy credentials. Install the program and settings on separate USB connections.
+## Key Features
 
-Publishing a GitHub release with a tag matching the manifest (for example v0.2.1) builds all manifest profiles, signs with a temporary development key and attaches the PRGs, sideload kits, example settings, IQ package and SHA-256 checksums. To recover a failed build, dispatch Build Connect IQ release with the same tag. Use a persistent private signing key locally for Store submissions.
+- See the percentage of responding targets per job and open the list of failures.
+- Read firing alert summaries and severity levels.
+- Graph custom PromQL queries and check database size and sample rate.
 
-Maintainers can refresh the encrypted Actions profile chunks using `python scripts/profiles.py PATH_TO_CONNECTIQ willtheorangeguy/garmin-prometheus` with GitHub CLI authenticated. Supply the directory containing the installed Devices folder from the SDK Manager. The workflow downloads the pinned Linux SDK independently. Keep scripts/devices.json aligned with the manifest. SHA-256 grouping is checked against the actual signed bytes on each build.
+## Installation
+
+1. [Set up WristLab Gateway v2](https://williamvdg.me/wristlab-gateway/getting-started/) and issue a token for `prometheus`.
+2. Download **WLPrometheus-Setup.zip** from the [latest release](https://github.com/willtheorangeguy/garmin-prometheus/releases/latest). Extract it and use `COMPATIBILITY.md` to find your watch model.
+3. Copy `WLPrometheus.prg` to `GARMIN/APPS`. Keep the filename unchanged and disconnect the watch so it registers the app.
+4. On Windows with Java and the Connect IQ SDK installed, run `Configure WLPrometheus.cmd` from the extracted kit. Enter the gateway HTTPS URL and token. The example SET file contains dummy credentials.
+5. Reconnect the watch, copy the generated `WLPrometheus.SET` to `GARMIN/APPS/SETTINGS` and disconnect. Delete the local SET file.
+
+For a Connect IQ Store installation, enter the same URL and token in the app settings.
+
+## Usage
+
+| Action | Touch | Buttons |
+| --- | --- | --- |
+| Scroll | Swipe up or down | UP or DOWN |
+| Open a row | Tap the row | START |
+| Go back | Swipe right | BACK |
+| Refresh | Tap the list footer | Hold UP and choose Refresh |
+
+Hold UP to manage favourites, open available graphs or check the connection. Check the timestamp before relying on cached readings. Background refresh timing depends on the watch.
+
+## Documentation
+
+[Full documentation](https://williamvdg.me/garmin-prometheus/) · [Compatibility](https://williamvdg.me/garmin-prometheus/compatibility/) · [Configuration](https://williamvdg.me/garmin-prometheus/configuration/) · [Usage](https://williamvdg.me/garmin-prometheus/usage/) · [Troubleshooting](https://williamvdg.me/garmin-prometheus/troubleshooting/) · [Privacy](PRIVACY.md)
+
+## Support
+
+[Open an issue](https://github.com/willtheorangeguy/garmin-prometheus/issues/new) with the watch model, firmware and app version. Remove tokens, private hostnames and generated settings before sharing logs.
+
+## Contributing
+
+See the [development guide](https://williamvdg.me/garmin-prometheus/development/), [Contributing Guide](https://github.com/willtheorangeguy/.github/blob/main/CONTRIBUTING.md) and [Code of Conduct](https://github.com/willtheorangeguy/.github/blob/main/CODE_OF_CONDUCT.md).
+
+<details>
+<summary>Build and release instructions</summary>
+
+Install Java, Python 3, Connect IQ SDK 9.2 and your device profile. Run `python scripts/ciq.py sideload --key path/to/key.der`. Copy `build/WLPrometheus-settings.json` beside the launcher in `scripts/sideload-settings` and use `build/WLPrometheus.prg` for the installation steps above.
+
+Publish a tag matching the manifest version. The release workflow builds all profiles with a temporary development key, groups identical signed binaries and uploads the PRGs, setup kit, example settings, IQ package and SHA-256 checksums. Rerun **Build Connect IQ release** with the same tag to recover a failed build. Use a persistent private signing key for Store submissions.
+
+To refresh encrypted device profiles, authenticate GitHub CLI and run `python scripts/profiles.py PATH_TO_CONNECTIQ willtheorangeguy/garmin-prometheus` with the directory containing the SDK Manager's Devices folder. Keep `scripts/devices.json` aligned with the manifest.
+
+</details>
+
+## License
+
+[MIT License](LICENSE)
