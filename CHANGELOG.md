@@ -1,4 +1,6 @@
-# v0.2.0 development preview
+# v0.2.0
+
+Find failed scrapes, explore jobs and individual targets, review alerts and graph saved queries.
 
 Requires WristLab Gateway v2. Adds deeper browsing, service summaries, favourites, diagnostics and charts on supported metrics. Management requires explicit grants.
 
